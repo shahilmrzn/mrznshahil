@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Romantic Slideshow</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Dancing Script', cursive;
+      overflow: hidden;
+      background-color: #fff0f5;
+    }
+
+    .slideshow-container {
+      display: none;
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .slide {
+      display: none;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-size: 3em;
+      color: #ff69b4;
+      padding: 20px;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .text {
+      z-index: 2;
+    }
+
+    .sticker-gif,
+    .next-button,
+    .click-sticker,
+    .top-right-sticker,
+    .bottom-center-sticker,
+    .popup-gif,
+    .plane-gif {
+      position: absolute;
+      width: 150px;
+      cursor: pointer;
+    }
+
+    .next-button,
+    .click-sticker {
+      width: 120px;
+      bottom: 10px;
+      right: 10px;
+    }
+
+    .sticker-gif {
+      bottom: 70px;
+      right: 10px;
+    }
+
+    .top-right-sticker {
+      top: 10px;
+      right: 10px;
+    }
+
+    .bottom-center-sticker {
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .popup-gif {
+      bottom: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+    }
+
+    .popup-hidden {
+      display: none;
+    }
+
+    .plane-gif {
+      top: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+    }
+
+    .hearts-container {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      top: 0;
+      left: 0;
+    }
+
+    .heart {
+      position: absolute;
+      animation: floatUp 3s linear forwards;
+      font-size: 2rem;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+      }
+    }
+
+    .clouds .cloud {
+      position: absolute;
+      width: 200px;
+      height: 80px;
+      background: #fff;
+      border-radius: 50%;
+      opacity: 0.5;
+      animation: cloudMove 20s linear infinite;
+    }
+
+    .clouds .cloud:nth-child(1) {
+      top: 10%;
+      left: -20%;
+      animation-delay: 0s;
+    }
+
+    .clouds .cloud:nth-child(2) {
+      top: 30%;
+      left: -30%;
+      animation-delay: 5s;
+    }
+
+    .clouds .cloud:nth-child(3) {
+      top: 50%;
+      left: -40%;
+      animation-delay: 10s;
+    }
+
+    @keyframes cloudMove {
+      0% {
+        left: -30%;
+      }
+      100% {
+        left: 130%;
+      }
+    }
+
+    .love-text {
+      font-size: 3.5rem;
+      text-shadow: 2px 2px 4px #f0f;
+    }
+
+    .emoji {
+      font-size: 4rem;
+    }
+
+    .bouquet {
+      margin-left: 10px;
+    }
+
+    /* Password Overlay */
+    #password-screen {
+      position: fixed;
+      background: linear-gradient(to right, #ffdde1, #ee9ca7);
+      width: 100vw;
+      height: 100vh;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #password-screen h2 {
+      font-size: 2.5rem;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    #password-screen input {
+      font-size: 1.2rem;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      text-align: center;
+    }
+
+    #password-screen button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 8px;
+      background-color: #ff69b4;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Password screen -->
+  <div id="password-screen">
+    <h2>Enter Password to Continue</h2>
+    <input type="password" id="password-input" placeholder="Password..." />
+    <button onclick="checkPassword()">Unlock</button>
+  </div>
+
+  <!-- Actual slideshow -->
+  <div class="slideshow-container">
+
+    <!-- Slide 1 -->
+    <div class="slide slide1 active">
+      <div class="hearts-container" id="hearts-container"></div>
+      <img 
+        src="https://media3.giphy.com/media/T7fVPrsF8TYMQTF9VJ/giphy.gif" 
+        alt="Hello GIF" 
+        class="sticker-gif"
+        id="slide1-sticker"
+      />
+      <div class="text">Hello my love</div>
+    </div>
+
+    <!-- Slide 1.5 -->
+    <div class="slide slide1_5">
+      <div class="clouds">
+        <div class="cloud"></div>
+        <div class="cloud"></div>
+        <div class="cloud"></div>
+      </div>
+      <img src="https://media2.giphy.com/media/9ZxzuJq34mvgGZmE84/giphy.gif" alt="Popup Sticker" class="popup-gif" id="popup-gif" />
+      <img src="https://media3.giphy.com/media/CdO2oiNZ8Z492BUWkM/giphy.gif" alt="Plane Sticker" class="plane-gif" id="plane-gif" />
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide slide2">
+      <div class="text">i m Sorry for all my mistakes, maile aaile samma gare ko sab galti ka lagi mah mafffi mag da xu rw try gar xu aaudo din haru ma aafu lai badalerw hjr ko lagi yeauta ramro manxey banne xu rw aafu le sak do maya dine xu ra sake samma khusi banayerw rakh ne xu. aasa xa mero sab galti haru ka lagi hje le malai maff gari dinu hune xa.</div>
+      <img src="https://media2.giphy.com/media/MY1MvScvz1CCCnbVbz/giphy.gif" alt="Sorry Sticker 1" class="top-right-sticker" />
+      <img src="https://media4.giphy.com/media/sch8YfxqMOjxWL4K0k/giphy.gif" alt="Sorry Sticker 2" class="bottom-center-sticker" />
+      <img src="https://media.giphy.com/media/a5eSudlPb6lEOMnWtJ/giphy.gif" alt="Click Sticker" class="click-sticker" id="slide2-click-sticker" />
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide slide3">
+      <div class="text">For you</div>
+      <img src="https://media.giphy.com/media/jZ44syKN6NQWz78tgp/giphy.gif" alt="For you Sticker" class="sticker-gif" />
+      <img 
+        src="https://media.giphy.com/media/a5eSudlPb6lEOMnWtJ/giphy.gif" 
+        alt="Next Slide Button" 
+        class="next-button" 
+        id="next-button"
+      />
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide slide4">
+      <div class="love-text">
+        I love you 
+        <span class="emoji">💖</span>
+        <span class="emoji bouquet">💐</span>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const correctPassword = "2063/03/02";
+
+  function checkPassword() {
+    const userInput = document.getElementById("password-input").value;
+    if (userInput === correctPassword) {
+      document.getElementById("password-screen").style.display = "none";
+      document.querySelector(".slideshow-container").style.display = "block";
+    } else {
+      alert("Wrong password. Try again.");
+    }
+  }
+
+  const slides = document.querySelectorAll('.slide');
+  let currentSlide = 0;
+
+  function showSlide(index) {
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === index);
+    });
+    currentSlide = index;
+  }
+
+  const heartsContainer = document.getElementById('hearts-container');
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.textContent = '💗';  
+    heart.style.left = (Math.random() * 90) + 'vw';
+    heart.style.animationDuration = (3000 + Math.random() * 2000) + 'ms';
+    heart.style.animationDelay = (Math.random() * 1000) + 'ms';
+    heartsContainer.appendChild(heart);
+    heart.addEventListener('animationend', () => { heart.remove(); });
+  }
+
+  setInterval(() => {
+    if(document.querySelector('.slide1.active')){
+      createHeart();
+    }
+  }, 400);
+
+  document.getElementById('slide1-sticker').addEventListener('click', () => showSlide(1));
+  document.getElementById('plane-gif').addEventListener('click', () => showSlide(2));
+  document.getElementById('slide2-click-sticker').addEventListener('click', () => showSlide(3));
+  document.getElementById('next-button').addEventListener('click', () => showSlide(4));
+</script>
+</body>
+</html>
